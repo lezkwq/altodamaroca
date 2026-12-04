@@ -177,6 +177,24 @@
     }
   }
 
+  function setupFaq() {
+    for (const item of document.querySelectorAll(".faq-item")) {
+      const summary = item.querySelector("summary");
+      item.addEventListener("toggle", () => {
+        if (!item.open) {
+          return;
+        }
+
+        // Wait for the previous answer to close before aligning the open question.
+        requestAnimationFrame(() => {
+          if (item.open) {
+            summary.scrollIntoView({ block: "start" });
+          }
+        });
+      });
+    }
+  }
+
   function setupReveals() {
     if (!("IntersectionObserver" in window) ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -202,6 +220,7 @@
     setupMobileMenu();
     setupGallery();
   }
+  setupFaq();
   setupReveals();
   window.addEventListener("scroll", scheduleViewportUpdate, { passive: true });
   window.addEventListener("resize", scheduleViewportUpdate, { passive: true });
