@@ -4,7 +4,7 @@ Site institucional da pousada no bairro Paulas, em São Francisco do Sul. O site
 
 ## Executar
 
-Com Node.js 22 ou superior, abra um terminal na pasta do projeto e execute:
+Com Node.js 24, abra um terminal na pasta do projeto e execute:
 
 ```sh
 node scripts/site.mjs serve
@@ -21,6 +21,10 @@ node scripts/site.mjs preview
 ```
 
 O comando `check` verifica a sintaxe do JavaScript e as referências locais. `build` reúne o HTML e os recursos em `dist/`. `preview` serve o conteúdo dessa pasta para conferência no navegador. As alternativas com npm são `npm run dev`, `npm run check`, `npm run build` e `npm run preview`.
+
+## Vercel
+
+Ao importar o repositório, use a raiz do projeto. O `vercel.json` executa o build, dispensa a instalação de dependências e indica `dist/` como a pasta a servir.
 
 ## Atualizar conteúdo
 
